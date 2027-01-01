@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>You’re invited to Geoduck</title>
+<meta name="description" content="Geoduck turns the photos on your phone into a map of everywhere you’ve been.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="You’re invited to Geoduck">
+<meta property="og:description" content="A map of everywhere you’ve been, made from your photos.">
+<meta property="og:image" content="https://app-geoduck.github.io/invite.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://app-geoduck.github.io/add">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root { color-scheme: light dark; --bg: #f7f7f5; --text: #121211; --muted: #66655f; --button: #121211; --on: #fff; --soft: #efefec; }
+@media (prefers-color-scheme: dark) { :root { --bg: #0c0c0d; --text: #f4f4f2; --muted: #a3a29b; --button: #f4f4f2; --on: #121211; --soft: #212124; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+main { min-height: 100vh; min-height: 100svh; max-width: 440px; margin: 0 auto; padding: 32px 20px calc(24px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; text-align: center; }
+.top { margin: auto 0; }
+img { height: 150px; width: auto; }
+h1 { font-size: 30px; line-height: 1.17; letter-spacing: -.02em; margin: 14px 0 10px; text-wrap: balance; overflow-wrap: anywhere; }
+p { margin: 0; color: var(--muted); text-wrap: pretty; }
+.actions { display: grid; gap: 10px; margin-top: 32px; }
+.actions a { display: block; padding: 15px; border-radius: 15px; background: var(--button); color: var(--on); font-weight: 600; text-decoration: none; }
+.actions a.soft { background: var(--soft); color: var(--text); }
+.small { font-size: 14px; margin-top: 4px; }
+footer { margin-top: 24px; font-size: 13px; }
+footer a { color: var(--muted); }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <img src="duck.webp" alt="">
+    <h1 id="title">See where your friends have been</h1>
+    <p>Geoduck turns the photos on your phone into a map of everywhere you’ve been.</p>
+  </div>
+  <div class="actions">
+    <a id="get" hidden>Get Geoduck</a>
+    <p id="soon">Coming to the App Store soon.</p>
+    <a id="open" class="soft" hidden>I have Geoduck</a>
+    <p id="after" class="small" hidden>Just installed it? Tap your friend’s link again to add them.</p>
+  </div>
+  <footer><a href="privacy">Privacy</a> · <a href="terms">Terms</a> · <a href="./">Support</a></footer>
+</main>
+<script>
+// Filled in when the app is in each store. Until then the page says "soon".
+var STORES = { ios: '', android: '' };
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var name = '';
+  try { name = decodeURIComponent(location.hash.slice(1)).toLowerCase(); } catch (e) {}
+  if (/^[a-z0-9_.]{3,20}$/.test(name)) {
+    $('title').textContent = '@' + name + ' wants to show you where they’ve been';
+    $('open').href = 'geoduck://u/' + name + '?invite=1';
+    $('open').textContent = 'I have Geoduck: add @' + name;
+    $('open').hidden = false;
+  }
+  var store = /android/i.test(navigator.userAgent) ? STORES.android : STORES.ios;
+  if (store) {
+    $('get').href = store;
+    $('get').hidden = false;
+    $('soon').hidden = true;
+    $('after').hidden = !name;
+  } else if (!$('open').hidden) {
+    $('open').className = '';
+  }
+})();
+</script>
+</body>
+</html>
