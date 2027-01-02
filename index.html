@@ -2,37 +2,74 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Support · Geoduck</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Geoduck: see everywhere you’ve been, on one map</title>
+<meta name="description" content="Geoduck turns the photos on your phone into a map of your travels. It’s free, and you choose who can see it.">
+<meta name="theme-color" content="#B4CEDC">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="canonical" href="https://app-geoduck.github.io/">
+<meta property="og:title" content="Geoduck: see everywhere you’ve been, on one map">
+<meta property="og:description" content="A map of your travels, made from the photos on your phone.">
+<meta property="og:image" content="https://app-geoduck.github.io/invite.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://app-geoduck.github.io/">
+<meta name="twitter:card" content="summary_large_image">
 <style>
-:root { color-scheme: light dark; --bg: #faf9f7; --text: #1c1b19; --muted: #6b6862; --line: #e4e1dc; --accent: #c2410c; }
-@media (prefers-color-scheme: dark) { :root { --bg: #121211; --text: #ecebe8; --muted: #a19e98; --line: #2c2b29; --accent: #fb923c; } }
+@font-face { font-family: Geist; font-weight: 400; font-display: swap; src: url(geist.woff) format("woff"); }
+@font-face { font-family: Geist; font-weight: 600; font-display: swap; src: url(geist-bold.woff) format("woff"); }
+:root { color-scheme: light; --sky: #b4cedc; --ink: #121211; --soft: #2c3a42; }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-main { max-width: 720px; margin: 0 auto; padding: 32px 16px 64px; }
-nav { display: flex; flex-wrap: wrap; gap: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--line); margin-bottom: 24px; }
-nav a { color: var(--muted); text-decoration: none; font-size: 15px; }
-nav a.here, nav a:hover { color: var(--text); }
-nav .brand { color: var(--text); font-weight: 700; margin-right: auto; }
-h1 { font-size: 30px; line-height: 1.2; margin: 0 0 8px; }
-h2 { font-size: 20px; margin: 32px 0 8px; }
-a { color: var(--accent); }
-ul { padding-left: 22px; }
-li { margin: 4px 0; }
-.muted { color: var(--muted); }
+body { margin: 0; background: var(--sky); color: var(--ink); font: 17px/1.47 Geist, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+.page { position: relative; overflow: hidden; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+.name { padding: 22px 24px 0; font-size: 19px; font-weight: 600; }
+.words { position: relative; z-index: 1; padding: 22px 24px 0; text-align: center; }
+h1 { margin: 0 auto; max-width: 9.5em; font-size: clamp(32px, 10.2vw, 44px); line-height: 1.06; letter-spacing: -.035em; font-weight: 600; text-wrap: balance; }
+p { margin: 14px auto 20px; max-width: 21em; color: var(--soft); text-wrap: balance; }
+.get, .soon { display: inline-block; margin: 0; padding: 15px 26px; border-radius: 15px; background: var(--ink); color: #fff; font-weight: 600; text-decoration: none; }
+.globe { flex: 1 0 300px; position: relative; margin-top: 14px; }
+.globe img { position: absolute; top: 0; left: 50%; width: min(128vw, 620px); height: auto; transform: translateX(-50%); }
+footer { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; gap: 8px; padding: 60px 0 calc(8px + env(safe-area-inset-bottom)); background: linear-gradient(rgba(180, 206, 220, 0), var(--sky) 55%); }
+footer a { padding: 11px 10px; color: var(--soft); font-size: 15px; text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+@media (max-width: 340px) { .get, .soon { padding: 15px 16px; font-size: 16px; } }
+a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+[hidden] { display: none !important; }
+@media (min-width: 860px) {
+  .page { min-height: max(100vh, 600px); }
+  .words { margin: auto 0; padding: 0 0 40px max(72px, calc(50vw - 568px)); width: 50%; min-width: 560px; text-align: left; }
+  h1 { margin: 0; max-width: none; font-size: clamp(54px, 5.2vw, 72px); }
+  p { margin: 22px 0 32px; max-width: 460px; font-size: 21px; }
+  .globe { position: absolute; margin: 0; inset: 0; }
+  .globe img { top: max(70px, 12vh); left: auto; right: max(-40px, calc(50vw - 700px)); width: min(60vw, 820px); transform: none; }
+  footer { left: auto; right: 14px; top: 12px; bottom: auto; padding: 0; background: none; }
+}
+@media (min-width: 860px) and (max-width: 1100px) { .globe img { right: -22vw; } }
 </style>
 </head>
 <body>
-<main>
-<nav><span class="brand">Geoduck</span><a href="./" class=here>Support</a><a href="privacy">Privacy policy</a><a href="terms">Terms of use</a><a href="delete-account">Delete your account</a></nav>
-<h1>Geoduck support</h1>
-<p>Geoduck is a travel map: log the countries and cities you've been to, add your photos and trips, and share them with the people you choose.</p>
-<h2>Contact us</h2>
-<p>Email <strong><a href="mailto:app.geoduck@gmail.com">app.geoduck@gmail.com</a></strong> with any question, problem or idea. We aim to reply within 2 working days.</p>
-<h2>Report someone or something</h2>
-<p>In the app, open the person's profile, post or comment, tap <strong>More options (…)</strong> and choose <strong>Report</strong>. You can also block anyone from the same menu. We review reports and aim to act within 24 hours. For anything urgent, email <strong><a href="mailto:app.geoduck@gmail.com">app.geoduck@gmail.com</a></strong>.</p>
-<h2>Your data</h2>
-<ul><li>Read our privacy policy: <a href="https://app-geoduck.github.io/privacy">https://app-geoduck.github.io/privacy</a></li><li>Read our terms of use: <a href="https://app-geoduck.github.io/terms">https://app-geoduck.github.io/terms</a></li><li>Delete your account: <a href="https://app-geoduck.github.io/delete-account">https://app-geoduck.github.io/delete-account</a></li></ul>
-</main>
+<div class="page">
+  <div class="name">Geoduck</div>
+  <main class="words">
+    <h1>See everywhere you’ve been, on one map</h1>
+    <p>Geoduck turns the photos on your phone into a map of your travels. It’s free, and you choose who can see it.</p>
+    <a id="get" class="get" hidden>Get Geoduck</a>
+    <div id="soon" class="soon">Coming to the App Store soon</div>
+  </main>
+  <div class="globe"><img src="globe.webp" srcset="globe-800.webp 800w, globe.webp 1200w" sizes="(min-width: 860px) 60vw, 128vw" width="1200" height="1494" alt="" fetchpriority="high"></div>
+  <footer><a href="support">Support</a><a href="privacy">Privacy</a><a href="terms">Terms</a></footer>
+</div>
+<script>
+// Filled in when the app is in each store, here and in add.html. Until then the page says "soon".
+var STORES = { ios: '', android: '' };
+(function () {
+  var store = /android/i.test(navigator.userAgent) ? STORES.android : STORES.ios;
+  if (!store) return;
+  document.getElementById('get').href = store;
+  document.getElementById('get').hidden = false;
+  document.getElementById('soon').hidden = true;
+})();
+</script>
 </body>
 </html>
